@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.localaiscore/local-ai-score",
+  "title": "Local AI Score",
+  "description": "How often ChatGPT, Claude and Perplexity name a local business. Read-only, OAuth.",
+  "version": "1.0.0",
+  "websiteUrl": "https://localaiscore.com/",
+  "remotes": [{"type": "streamable-http", "url": "https://localaiscore.com/mcp"}]
+}
