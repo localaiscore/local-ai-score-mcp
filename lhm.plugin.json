@@ -1,0 +1,167 @@
+{
+  "author": "Local AI Score",
+  "authorUrl": "https://localaiscore.com/",
+  "cloudEndpoint": "https://localaiscore.com/mcp",
+  "description": "Ask your assistant how often ChatGPT, Claude and Perplexity name your business. Six read-only tools: companies, score, ranking, questions, cited sites and tasks. Needs a Local AI Score account.",
+  "homepage": "https://localaiscore.com/",
+  "identifier": "localaiscore-local-ai-score-mcp",
+  "name": "Local AI Score",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "ai-visibility",
+    "local-seo",
+    "marketing",
+    "seo",
+    "analytics"
+  ],
+  "tools": [
+    {
+      "name": "list_companies",
+      "title": "List companies and markets",
+      "description": "List the companies and markets in the customer's account with id, latest score and date of the last and next measurement.",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_companiesArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_score",
+      "title": "Get score",
+      "description": "Get the latest AI visibility score of a company: share of answers that name it, range to expect by chance, share per AI, rank, change and history.",
+      "inputSchema": {
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "company_id"
+        ],
+        "title": "get_scoreArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_ranking",
+      "title": "Get ranking",
+      "description": "Get the companies AIs named most often for the questions of a company (its competitors) or for a market. limit: 1 to 100.",
+      "inputSchema": {
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "company_id"
+        ],
+        "title": "get_rankingArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_questions",
+      "title": "Get questions",
+      "description": "Get the customer questions asked for a company and in how many answers per AI the company was named.",
+      "inputSchema": {
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "company_id"
+        ],
+        "title": "get_questionsArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_sources",
+      "title": "Get cited sites",
+      "description": "Get the websites OpenAI and Claude cited most often, and how many of those answers named the company. limit: 1 to 100.",
+      "inputSchema": {
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "company_id"
+        ],
+        "title": "get_sourcesArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_tasks",
+      "title": "Get tasks",
+      "description": "Get the open tasks for a company and, for tasks already done, what changed in the answers since then.",
+      "inputSchema": {
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "company_id"
+        ],
+        "title": "get_tasksArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "version": "1.0.0"
+}
